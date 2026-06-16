@@ -1,0 +1,92 @@
+<h1>Understanding the Motivators for the Purchase and Consumption of Energy Drinks in an Adolescent Population - Participant Form</h1>
+<h2><a href="consent.pdf" download="consent">Consent and assent forms</a> must be completed before you may begin this survey. Additionally, parents/guardians must review a <a href="questionspdf.pdf">PDF of the form's questions</a> before filling out the consent form.</h2>
+<h3>Your participant ID is <strong id="idbox", style="color:#ffbb73;">ERROR! Email me so I can fix it.</strong></h3>
+<div class="buttonsdiv"><button onclick="redirect()">I'm Ready To Start!</button></div>
+<h3><i>Before you click this button, download and complete the form.</i></h3>
+<p style="color: lightgray">This survey will collect data regarding your age, gender, ethnicity, frequency of energy drink consumption, and questions pertaining to motivators regarding energy drink consumption. <a style="color: white">If you do not wish to continue the survey, close the window and your progress will not be saved.</a> Your participation is voluntary and you have the right to stop at any time. If you are under the age of 18, consent and assent forms are required to be filled out prior to taking the survey.</p>
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
+</head>
+
+<style>
+body {
+	background: radial-gradient(circle, #547bb0, #486ea1); <!-- inner to outer -->
+}
+@font-face {
+  font-family: JannaLT;
+  src: url("fonts/JannaLTBold.ttf") format("truetype");
+}
+h1 {
+	color: white;
+	text-align: center;
+	font-family: "Alfa Slab One", serif;
+	font-weight: 400;
+	font-style: normal;
+	text-shadow: 0px 0px 4px black;
+	font-size: 40;
+}
+h2 {
+	color: white;
+	text-align: center;
+	font-family: "JannaLT";
+	font-size: 20;
+}
+h3 {
+	color: white;
+	text-align: center;
+	font-family: "JannaLT";
+	font-size: 24;
+}
+.buttonsdiv {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+}
+button {
+	background-color: #bd814d;
+	border: none;
+	color: white;
+	padding: 8px 16px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 18px;
+	margin: 4px 2px;
+	transition-duration: 0.4s;
+	cursor: pointer;
+	font-family: "JannaLT";
+	white-space: nowrap;
+}
+p {
+	text-align: center;
+	font-family: "JannaLT";
+	font-size: 18;
+}
+button:hover {
+	background-color: white;
+	color: #bd814d;
+}
+</style>
+
+<script>
+const id = getUserId()
+document.getElementById("idbox").textContent = id
+localStorage.setItem("finaldata", JSON.stringify({id: null, questions: [], draggies: []}))
+
+function getUserId() {
+  let id = localStorage.getItem("uid");
+  if (!id) {
+    id = crypto.randomUUID(); // built into all modern browsers
+    localStorage.setItem("uid", id);
+  }
+  return id;
+}
+
+async function redirect() {
+	const url = `questions.html`
+	window.location.href = url
+}
+</script>

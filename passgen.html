@@ -1,0 +1,96 @@
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
+</head>
+
+<style>
+body {
+	background: radial-gradient(circle, #547bb0, #486ea1); <!-- inner to outer -->
+}
+@font-face {
+  font-family: JannaLT;
+  src: url("fonts/JannaLTBold.ttf") format("truetype");
+}
+h1 {
+	color: white;
+	text-align: center;
+	font-family: "Alfa Slab One", serif;
+	font-weight: 400;
+	font-style: normal;
+	text-shadow: 0px 0px 4px black;
+	font-size: 40;
+}
+.titlediv {
+	color: white;
+	text-align: center;
+	font-family: "JannaLT";
+	font-size: 30;
+}
+.buttonsdiv {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+}
+.circlesdiv {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-kerning: normal; 
+	letter-spacing: 0.3em;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+button {
+	background-color: #bd814d;
+	border: none;
+	color: white;
+	padding: 8px 16px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 18px;
+	margin: 4px 2px;
+	transition-duration: 0.4s;
+	cursor: pointer;
+	font-family: "JannaLT";
+	white-space: nowrap;
+}
+button:hover {
+	background-color: white;
+	color: #bd814d;
+}
+.clickedbutton {
+	background-color: white;
+	border: none;
+	color: #bd814d;
+	padding: 8px 16px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 18px;
+	margin: 4px 2px;
+	transition-duration: 0.4s;
+	cursor: pointer;
+	font-family: "JannaLT";
+}
+</style>
+
+<br><h1>Understanding the Motivators for the Purchase and Consumption of Energy Drinks in an Adolescent Population<br><span style="color: #c7c7c7;">Participant Form</span></h1>
+
+<div id="title" class="titlediv"></div>
+<div id="current">hi</div>
+
+<script src="wordlist.js"></script>
+<script>
+function generatePassphrase(n = 4) {
+	pass = Array.from({ length: n }, () => WORDLIST[Math.floor(Math.random() * WORDLIST.length)]).join("-")
+	document.getElementById("current").textContent = pass
+    return pass
+}
+
+console.log("sanity")
+generatePassphrase()
+</script>

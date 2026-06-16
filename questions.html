@@ -1,0 +1,190 @@
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
+</head>
+
+<style>
+body {
+	background: radial-gradient(circle, #547bb0, #486ea1); <!-- inner to outer -->
+}
+@font-face {
+  font-family: JannaLT;
+  src: url("fonts/JannaLTBold.ttf") format("truetype");
+}
+h1 {
+	color: white;
+	text-align: center;
+	font-family: "Alfa Slab One", serif;
+	font-weight: 400;
+	font-style: normal;
+	text-shadow: 0px 0px 4px black;
+	font-size: 40;
+}
+.titlediv {
+	color: white;
+	text-align: center;
+	font-family: "JannaLT";
+	font-size: 30;
+}
+.buttonsdiv {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+}
+.circlesdiv {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-kerning: normal; 
+	letter-spacing: 0.3em;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+button {
+	background-color: #bd814d;
+	border: none;
+	color: white;
+	padding: 8px 16px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 18px;
+	margin: 4px 2px;
+	transition-duration: 0.4s;
+	cursor: pointer;
+	font-family: "JannaLT";
+	white-space: nowrap;
+}
+button:hover {
+	background-color: white;
+	color: #bd814d;
+}
+.clickedbutton {
+	background-color: white;
+	border: none;
+	color: #bd814d;
+	padding: 8px 16px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 18px;
+	margin: 4px 2px;
+	transition-duration: 0.4s;
+	cursor: pointer;
+	font-family: "JannaLT";
+}
+</style>
+
+<br><h1>Understanding the Motivators for the Purchase and Consumption of Energy Drinks in an Adolescent Population<br><span style="color: #c7c7c7;">Participant Form</span></h1>
+
+<div id="title" class="titlediv"></div>
+<div id="buttons" class="buttonsdiv"></div>
+<br>
+<div class="buttonsdiv"><button onclick="prev()">Previous</button><button onclick="next()">Next</button></div>
+<br>
+<div class="circlesdiv"><span id="q1" style="color: lightgray;">⬤</span><span id="q2" style="color: lightgray;">⬤</span><span id="q3" style="color: lightgray;">⬤</span><span id="q4" style="color: lightgray;">⬤</span><span id="q5" style="color: lightgray;">⬤</span><span id="q6" style="color: lightgray;">⬤</span><span id="q7" style="color: lightgray;">⬤</span><span id="q8" style="color: lightgray;">⬤</span></div>
+
+<script>
+
+let finaldata = JSON.parse(localStorage.getItem("finaldata"))
+
+const formdata = [ // question, answers, # of answers
+["Are you aware that this survey is completely anonymous, and that you may stop participating at any point?", ["Yes", "No, I wish to end the survey here"], 2],
+["What is your gender?", ["Male", "Female", "Nonbinary", "Other/Prefer not to say"], 4],
+["How old are you?", ["14", "15", "16", "17", "18"], 5],
+["What is your race?", ["White", "Black", "Native American", "Asian", "Pacific Islander/Australian Native", "Middle Eastern", "Hispanic/Latino", "Other"], 8],
+["Are you of Hispanic/Latino origin?", ["Yes", "No"], 2],
+["Do you consume energy drinks?", ["Yes", "No"], 2],
+["How frequently do you consume energy drinks?", ["Every day", "Once every few days", "Once a week", "Once a month or less"], 4],
+["How do you usually feel after consuming energy drinks, on a scale of 1 to 5?", ["1", "2", "3", "4", "5"], 5]
+]
+
+var responsedata = [9, 9, 9, 9, 9, 9, 9, 9] // 9 indicates error
+
+var formnum = 0
+
+function loadQuestion() {
+	document.getElementById("title").textContent = formdata[formnum][0]
+	document.getElementById("buttons").innerHTML = ""
+	for (let i = 0; i < formdata[formnum][2]; i++) {
+		const button = document.createElement("button")
+		button.textContent = formdata[formnum][1][i]
+		if (responsedata[formnum] == i) {
+			button.className = "clickedbutton"
+		}
+		button.onclick = function() {
+			responsedata[formnum] = i
+		}
+		button.addEventListener('click', function(event) {
+		    const allButtons = document.getElementById("buttons").querySelectorAll("button");
+			allButtons.forEach(btn => btn.className = "");
+			const parent = event.currentTarget;
+			parent.className = "clickedbutton"
+		})
+		document.getElementById("buttons").appendChild(button)
+	}
+	for (let i = 0; i < formdata.length; i++) {
+		if (responsedata[i] == 9) {
+			span = document.getElementById("q" + JSON.stringify(i + 1))
+			span.style.color = "lightgray"
+		} else {
+			span = document.getElementById("q" + JSON.stringify(i + 1))
+			span.style.color = "lightgreen"
+		}
+		if (formnum == i) {
+			span = document.getElementById("q" + JSON.stringify(i + 1))
+			span.style.color = "white"
+		}
+	}
+}
+
+function next() {
+	if (responsedata[formnum] == 9) {
+		if (confirm("You have not submitted a response to this question. Proceed anyway?") != true) {
+			return
+		}
+	}
+	if (formnum == 0) {
+		if (responsedata[0] == 1) {
+			alert("Thank you for taking the form!")
+			window.location.href = `index.html`
+		}
+	}
+	if (formnum == formdata.length - 2) {
+		if (responsedata[5] == 1) {
+			modresponsedata = responsedata.slice(0, -1)
+			if (modresponsedata.includes(9)) {
+				alert("You may not proceed until you respond to all of the questions.")
+				return
+			}
+			alert("Thank you for taking the form!")
+			window.location.href = `index.html`
+		}
+	}
+	if (formnum == formdata.length - 1) {
+		if (responsedata.includes(9)) {
+			alert("You may not proceed until you respond to all of the questions.")
+			return
+		} else {
+			if (confirm("Once you proceed past this point, you cannot change your previous answers. Proceed?") != true) {
+				return
+			}
+			finaldata.questions = responsedata
+			localStorage.setItem("finaldata", JSON.stringify(finaldata))
+			window.location.href = `draggable.html`
+		}
+	}
+	formnum += 1
+	loadQuestion()
+}
+
+function prev() {
+	formnum -= 1
+	loadQuestion()
+}
+
+loadQuestion()
+</script>

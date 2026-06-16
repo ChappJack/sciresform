@@ -1,0 +1,79 @@
+<h1>Understanding the Motivators for the Purchase and Consumption of Energy Drinks in an Adolescent Population - Participant Form</h1>
+<h2>Thank you for completing my form!</h2>
+<h3>You must input your final data into <a style="color: #ffbb73;" href="https://docs.google.com/forms/d/e/1FAIpQLSePCHZXpPRW-RTBp2-OyCyW-mtE4k9WmK_PAIA4GIYYzQRcCg/viewform?usp=publish-editor">this Google Form</a>.</h3>
+<div class="buttonsdiv"><button onclick="copydata()">Copy Data To Clipboard</button></div>
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
+</head>
+
+<style>
+body {
+	background: radial-gradient(circle, #547bb0, #486ea1); <!-- inner to outer -->
+}
+@font-face {
+  font-family: JannaLT;
+  src: url("fonts/JannaLTBold.ttf") format("truetype");
+}
+h1 {
+	color: white;
+	text-align: center;
+	font-family: "Alfa Slab One", serif;
+	font-weight: 400;
+	font-style: normal;
+	text-shadow: 0px 0px 4px black;
+	font-size: 40;
+}
+h2 {
+	color: white;
+	text-align: center;
+	font-family: "JannaLT";
+	font-size: 20;
+}
+h3 {
+	color: white;
+	text-align: center;
+	font-family: "JannaLT";
+	font-size: 24;
+}
+.buttonsdiv {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+}
+button {
+	background-color: #bd814d;
+	border: none;
+	color: white;
+	padding: 8px 16px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 18px;
+	margin: 4px 2px;
+	transition-duration: 0.4s;
+	cursor: pointer;
+	font-family: "JannaLT";
+	white-space: nowrap;
+}
+button:hover {
+	background-color: white;
+	color: #bd814d;
+}
+</style>
+
+<script>
+function copydata() {
+	let finaldata = JSON.parse(localStorage.getItem("finaldata"))
+	finaldata.id = crypto.randomUUID()
+	localStorage.setItem("finaldata", JSON.stringify(finaldata))
+    const data = localStorage.getItem("finaldata")
+    navigator.clipboard.writeText(data).then(() => {
+        alert("Data copied! Now paste it into the form.")
+    }).catch(() => {
+        alert("Copy failed. Your data: " + data)
+    })
+}
+</script>

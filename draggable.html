@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+		body {
+		background: radial-gradient(circle, #547bb0, #486ea1); <!-- inner to outer -->
+	}
+	@font-face {
+	  font-family: JannaLT;
+	  src: url("fonts/JannaLTBold.ttf") format("truetype");
+	}
+    #list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 620px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #ffbb73;
+      border-radius: 8px;
+      cursor: grab;
+      user-select: none;
+	  font-family: "JannaLT";
+      font-size: 24px;
+	  justify-content: center;
+	  align-items: center;
+	  flex-wrap: wrap;
+	  text-align: center;
+    }
+
+    .item:active { cursor: grabbing; }
+    .item.over { background: #f0f0f0; border-color: #aaa; }
+	
+	@keyframes slideInRight {
+		from {
+			transform: translateX(20vw) rotate(0deg); /* Start off-screen to the right */
+		}
+		to {
+			transform: translateX(0) rotate(-360deg);   /* End at original position */
+		}
+	}	
+	@keyframes slideInMegaRight {
+		from {
+			transform: translateX(20vw); /* Start off-screen to the right */
+		}
+		to {
+			transform: translateX(0);   /* End at original position */
+		}
+	}
+	@keyframes slideOutRight {
+		from {
+			transform: translateX(0) rotate(0deg);
+		}
+		to {
+			transform: translateX(20vw) rotate(360deg);
+		}
+	}
+	@keyframes slideOutMegaRight {
+		from {
+			transform: translateX(0);
+		}
+		to {
+			transform: translateX(40vw);
+		}
+	}
+
+	.giggler-out {
+		animation: slideOutRight 1.5s ease-in-out forwards;
+	}
+
+	.giggler {
+	  animation: slideInRight 1.5s ease-in-out forwards; 
+	  width: 170px;
+	  visibility: visible;
+	}
+	.speech-bubble {
+		animation: slideInMegaRight 1.5s ease-in-out forwards;
+		text-align: right;
+		background-color: lightgray;
+		padding: 3px 5px;
+		visibility: visible;
+	}
+	.bottomdiv {
+		position: fixed;
+		bottom: 12vh;
+		color: white;
+		font-family: JannaLT;
+		text-align: center;
+		font-size: 25px;
+	}
+	button {
+	background-color: #bd814d;
+	border: none;
+	color: white;
+	padding: 8px 16px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 22px;
+	margin: 4px 2px;
+	transition-duration: 0.4s;
+	cursor: pointer;
+	font-family: "JannaLT";
+	white-space: nowrap;
+	position: fixed;
+	bottom: 3vh;
+	}
+	button:hover {
+		background-color: white;
+		color: #bd814d;
+	}
+  </style>
+</head>
+<body>
+
+	<div style="display: flex; justify-content: center; align-items: center;"><ul id="list"></ul> <!-- https://i.postimg.cc/FRbvcdH1/gigglersmile.png https://i.postimg.cc/DSHSXWvS/gigglerpoint.png -->
+	<div class="bottomdiv">Place the elements you relate to the most at the top and those you relate to the least on the bottom.<br>Click and drag.</div>
+	<button onclick="finished()">Finished?</button>
+	<p id="feedback"></p>
+	<img id="giggler" class="" style="position: fixed; bottom: 20px; right: 20px; visibility: hidden;" src="https://i.postimg.cc/w1Z1mtqs/gigglergrin.png" alt="giggler from sonic wave unlimited">
+	<div id="speechbubble" style="position: fixed; bottom: 140px; right: 140px; visibility: hidden;" class="">Hello, form taker!</div>
+	<button id="gigglerbutton" style="position: fixed; bottom: 20px; right: 20px; visibility: hidden;" onclick="doGigglerSequence()">?</button>
+
+  <script>
+	const items = [
+	  { id: 1, label: "I consume energy drinks because they are cheap", type: "hedonistic", color: 0 },
+	  { id: 2, label: "I consume energy drinks because they taste good", type: "hedonistic", color: 0 },
+	  { id: 3, label: "I consume energy drinks because my friends consume them", type: "hedonistic", color: 0 },
+	  { id: 4, label: "I consume energy drinks to gain energy", type: "functional", color: 0 },
+	  { id: 5, label: "I consume energy drinks to gain muscle/to perform better in a sport", type: "functional", color: 0 },
+	  { id: 6, label: "I consume energy drinks because I think they will make me more popular amongst my peers", type: "functional", color: 0 },
+	];
+	// QUESTIONS TAKEN FROM THE U.S. CENSUS AND DROSTE ET AL., 2014
+    // shuffle so they don't start in order
+    let currentOrder = [...items].sort(() => Math.random() - 0.5);
+	
+	var itemlist = []
+	
+	let finaldata = JSON.parse(localStorage.getItem("finaldata"))
+	
+	for (const item of items) {
+		item.color = (Math.floor(Math.random() * 37)) * 10
+	}
+
+    const list = document.getElementById("list");
+    const feedback = document.getElementById("feedback");
+    let dragSrc = null;
+
+    function render(arr) {
+      list.innerHTML = "";
+
+      arr.forEach((item, i) => {
+        const li = document.createElement("li");
+        li.className = "item";
+        li.draggable = true;
+        li.dataset.index = i;
+        li.innerHTML = `<span>${item.label}</span>`;
+		li.style.backgroundColor = `hsl(${item.color}, 60%, 80%)`
+		
+        li.addEventListener("dragstart", e => {
+          dragSrc = li;
+          li.classList.add("dragging");
+          e.dataTransfer.effectAllowed = "move";
+        });
+
+        li.addEventListener("dragend", () => {
+          li.classList.remove("dragging");
+          document.querySelectorAll(".item").forEach(el => el.classList.remove("over"));
+        });
+
+        li.addEventListener("dragover", e => {
+          e.preventDefault();
+          if (li !== dragSrc) {
+            document.querySelectorAll(".item").forEach(el => el.classList.remove("over"));
+            li.classList.add("over");
+          }
+        });
+
+        li.addEventListener("drop", e => {
+          e.preventDefault();
+          if (li !== dragSrc) {
+            const allItems = [...list.querySelectorAll(".item")];
+            const from = allItems.indexOf(dragSrc);
+            const to = allItems.indexOf(li);
+
+            const reordered = [...currentOrder];
+            const [moved] = reordered.splice(from, 1);
+            reordered.splice(to, 0, moved);
+
+            currentOrder = reordered;
+            render(currentOrder);
+          }
+        });
+
+        list.appendChild(li);
+		itemlist = []
+		for (const item of currentOrder) {
+			itemlist.push(item.id)
+		}
+      });
+    }
+	render(currentOrder)
+	
+	function run(ms) {
+		return new Promise(resolve => setTimeout(resolve, ms));
+	}
+	
+	async function sleep(ms, newtext, img) {
+		await run(ms)
+		document.getElementById("giggler").src = img
+		document.getElementById("speechbubble").textContent = newtext
+	}
+
+	function gigglerLeave() {
+		document.getElementById("giggler").style.animation = "slideOutRight 1.5s ease-in-out forwards"
+		document.getElementById("speechbubble").style.animation = "slideOutMegaRight 1.5s ease-in-out forwards"
+	}
+
+	function doGigglerSequence() {
+		const giggler = document.getElementById("giggler")
+		const bubble = document.getElementById("speechbubble")
+		giggler.style.visibility = "visible"
+		bubble.style.visibility = "visible"
+		document.getElementById("gigglerbutton").style.visibility = "hidden"
+		giggler.classList.add("giggler")
+		bubble.classList.add("speech-bubble")
+		sleep(5000, "You need to click and drag those boxes to move them.", "https://i.postimg.cc/Ffhx7S81/gigglerpointfixed.png")
+		sleep(10000, "Arrange them in order of most to least likely to influence you to consume energy drinks.", "https://i.postimg.cc/HJTtVMRk/gigglerstudy.png")
+		sleep(15000, "Goodbye, and thank you for participating!", "https://i.postimg.cc/FRbvcdH1/gigglersmile.png").then(() => {
+			setTimeout(gigglerLeave, 1000)
+		})
+	}
+	
+	function finished() {
+		finaldata.draggies = itemlist
+		localStorage.setItem("finaldata", JSON.stringify(finaldata))
+		window.location.href = `thankyou.html`
+	}
+</script>
+
+</body>
+</html>
