@@ -153,16 +153,16 @@ function next() {
 			window.location.href = `index.html`
 		}
 	}
-	if (formnum == formdata.length - 2) {
-		if (responsedata[5] == 1) {
-			modresponsedata = responsedata.slice(0, -1)
-			if (modresponsedata.includes(9)) {
-				alert("You may not proceed until you respond to all of the questions.")
-				return
-			}
-			alert("Thank you for taking the form!")
-			window.location.href = `index.html`
-		}
+	if (formnum == 5) {
+	    if (responsedata[5] == 1) {
+	        modresponsedata = responsedata.slice(0, 5)
+	        if (modresponsedata.includes(9)) {
+	            alert("You may not proceed until you respond to all of the questions.")
+	            return
+	        }
+	        alert("Thank you for taking the form!")
+	        window.location.href = `index.html`
+	    }
 	}
 	if (formnum == formdata.length - 1) {
 		if (responsedata.includes(9)) {
